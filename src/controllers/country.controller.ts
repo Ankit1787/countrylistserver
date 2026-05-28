@@ -1,6 +1,6 @@
 import { Request, Response } from "express";
-import CountryModel from "../models/country.model";
-import NeighbourModel from "../models/neighbour.model";
+import CountryModel from "../models/country.model.js";
+import NeighbourModel from "../models/neighbour.model.js";
 import { SortOrder } from "mongoose";
 
 function sortList(str: string): Record<string, SortOrder> {

@@ -1,5 +1,5 @@
 import jwt from "jsonwebtoken";
-import config from "../config/config";
+import config from "../config/config.js";
 import { Types } from "mongoose";
 export function generateToken(user: { _id: Types.ObjectId }):string {
   const token = jwt.sign(

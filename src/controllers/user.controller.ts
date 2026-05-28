@@ -1,5 +1,5 @@
-import { generateToken } from "../auth/auth";
-import UserModel from "../models/user.model";
+import { generateToken } from "../auth/auth.js";
+import UserModel from "../models/user.model.js";
 import {Request, Response } from "express"
 
 

@@ -1,5 +1,5 @@
 import { Router } from "express";
-import { getCountry, getAllCountries, getCountryNeighbour } from "../controllers/country.controller";
+import { getCountry, getAllCountries, getCountryNeighbour } from "../controllers/country.controller.js";
 
 const countryRouter = Router();
 

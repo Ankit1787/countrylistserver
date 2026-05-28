@@ -1,14 +1,16 @@
 import express, { Request, Response } from "express";
-import config from "./config/config";
-import { connectDatabase } from "./config/database";
-import countryRouter from "./routes/country.routes";
-import { authMiddleware } from "./middlewares/auth";
-import userRouter from "./routes/user.routes";
+import config from "./config/config.js";
+import { connectDatabase } from "./config/database.js";
+import countryRouter from "./routes/country.routes.js";
+import { authMiddleware } from "./middlewares/auth.js";
+import userRouter from "./routes/user.routes.js";
+import cors from "cors";
 
 const app = express();
+app.use(cors());
 
 app.use(express.json());
-app.use("/country",authMiddleware, countryRouter);
+app.use("/country", authMiddleware, countryRouter);
 app.use("/user", userRouter);
 
 app.get("/", (_req: Request, res: Response) => {
@@ -18,7 +20,6 @@ app.get("/", (_req: Request, res: Response) => {
 app.get("/health", (_req: Request, res: Response) => {
   res.json({ status: "ok" });
 });
-
 
 async function startServer(): Promise<void> {
   try {
@@ -32,6 +33,5 @@ async function startServer(): Promise<void> {
     process.exit(1);
   }
 }
-
 
 void startServer();
